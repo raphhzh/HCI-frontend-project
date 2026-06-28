@@ -1,1 +1,1 @@
-HTML saya ada dalam .zipnya
+HTML saya ada dalam foldernya
