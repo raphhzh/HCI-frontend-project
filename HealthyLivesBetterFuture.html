@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Lives & Better Future</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #060a1e;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+}
+
+#phone {
+  width: 430px;
+  height: 932px;
+  background: #080d22;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+/* Top bar */
+.top-bar { background: #fff; flex-shrink: 0; }
+
+.app-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  -webkit-text-stroke: 2px #000;
+  paint-order: stroke fill;
+  padding: 11px 10px 6px;
+}
+
+nav { display: flex; padding: 0 5px 7px; background: #fff; }
+
+nav button {
+  flex: 1;
+  background: #d4d4d4;
+  color: #111;
+  border: none;
+  padding: 7px 2px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 4px;
+  margin: 0 3px;
+  font-family: inherit;
+  transition: background 0.1s;
+}
+nav button.active { background: #b0b0b0; }
+nav button:hover:not(.active) { background: #c4c4c4; }
+
+/* Screens */
+.screen { display: none; flex: 1; flex-direction: column; overflow: hidden; position: relative; min-height: 0; }
+.screen.active { display: flex; }
+
+/* Your Profile button */
+.yp-btn {
+  position: absolute;
+  bottom: 12px; right: 10px;
+  background: #4a2080;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  z-index: 10;
+  transition: background 0.12s;
+}
+.yp-btn:hover { background: #5c2ea0; }
+
+/* Register */
+#screen-register {
+  background: #080d22;
+  padding: 14px 13px 10px;
+}
+.reg-heading { font-size: 19px; font-weight: 900; color: #fff; margin-bottom: 14px; }
+.field-group { margin-bottom: 10px; }
+.field-label { font-size: 12px; color: #fff; margin-bottom: 4px; display: block; }
+.field-input {
+  width: 100%;
+  background: #0e1535;
+  border: 1.5px solid #2a3260;
+  border-radius: 7px;
+  padding: 11px 12px;
+  font-size: 13px;
+  color: #6a7090;
+  font-family: inherit;
+  outline: none;
+}
+.field-input:focus { border-color: #5a67d8; color: #fff; }
+.create-btn {
+  width: 100%;
+  background: #b8b8b8;
+  color: #111;
+  border: none;
+  border-radius: 7px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 6px;
+  transition: background 0.12s;
+}
+.create-btn:hover { background: #a4a4a4; }
+
+/* Start */
+.what-heading {
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  padding: 14px 12px 10px;
+  flex-shrink: 0;
+}
+
+.goal-card {
+  background: #d8d8d8;
+  border-radius: 10px;
+  margin: 5px 10px;
+  color: #111;
+  cursor: pointer;
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+.goal-card:hover { background: #c8c8c8; }
+.goal-card h2 {
+  font-size: 20px;
+  font-weight: 900;
+  text-align: center;
+  padding: 0 10px;
+  color: #000;
+}
+
+/* Home */
+.home-hero {
+  background: #1c2147;
+  padding: 15px 13px 17px;
+  flex-shrink: 0;
+}
+.home-hero-title {
+  font-size: 17px; font-weight: 900; color: #fff;
+  -webkit-text-stroke: 1px #000; paint-order: stroke fill;
+  text-align: center; margin-bottom: 11px;
+}
+.begin-btn {
+  display: block; margin: 0 auto;
+  background: #d8d8d8; color: #111;
+  border: 2px solid #aaa; border-radius: 9px;
+  padding: 10px 0; width: 55%;
+  font-size: 17px; font-weight: 900;
+  cursor: pointer; font-family: inherit;
+  text-align: center;
+  transition: background 0.12s;
+}
+.begin-btn:hover { background: #c4c4c4; }
+
+.reminder-bar {
+  background: #2e3572;
+  margin: 8px 10px;
+  border-radius: 8px; padding: 11px 13px;
+  text-align: center; font-size: 17px; font-weight: 900;
+  color: #fff; flex-shrink: 0;
+}
+
+.grey-card {
+  background: #d8d8d8; border-radius: 10px;
+  margin: 7px 10px; padding: 12px 13px;
+  color: #111; flex-shrink: 0;
+}
+.card-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: #111; }
+.recommended-row { display: flex; align-items: center; justify-content: space-between; }
+.recommended-row span { font-size: 15px; font-weight: 900; color: #111; }
+
+.play-btn {
+  width: 38px; height: 38px;
+  background: #e03030; border-radius: 50%; border: none;
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0; transition: background 0.12s;
+}
+.play-btn:hover { background: #b52020; }
+.play-btn svg { width: 14px; height: 14px; fill: #fff; margin-left: 3px; }
+
+.quick-label { font-size: 11px; font-weight: 900; letter-spacing: 0.8px; text-transform: uppercase; color: #222; margin-bottom: 9px; }
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 22px; }
+.quick-item {
+  background: #bebebe; border-radius: 6px;
+  padding: 10px 9px; font-size: 11px; font-weight: 700;
+  color: #111; cursor: pointer; transition: background 0.12s;
+}
+.quick-item:hover { background: #adadad; }
+
+/* Session */
+.session-hero {
+  background: #1c2147; padding: 15px 13px 17px;
+  text-align: center; flex-shrink: 0;
+}
+.session-hero h2 {
+  font-size: 21px; font-weight: 900; color: #fff;
+  -webkit-text-stroke: 1px #000; paint-order: stroke fill;
+  margin-bottom: 11px;
+}
+
+.today-card {
+  background: #d8d8d8; border-radius: 10px;
+  margin: 8px 10px; padding: 12px 13px;
+  color: #111; flex-shrink: 0;
+}
+.tc-label { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #111; }
+.tc-title { font-size: 17px; font-weight: 900; color: #111; }
+.tc-dur   { font-size: 11px; color: #555; margin-top: 3px; }
+
+.need-label-text {
+  font-size: 14px; font-weight: 700; color: #fff;
+  padding: 8px 10px 5px; flex-shrink: 0;
+}
+.need-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px; padding: 0 10px; margin-bottom: 7px; flex-shrink: 0;
+}
+.need-btn {
+  background: #d8d8d8; border: 1.5px solid #aaa; border-radius: 7px;
+  padding: 11px 3px; font-size: 12px; font-weight: 700;
+  color: #111; cursor: pointer; font-family: inherit;
+  text-align: center; transition: background 0.12s;
+}
+.need-btn:hover, .need-btn.active { background: #b8b8b8; }
+
+.session-info-card {
+  background: #d8d8d8; border-radius: 10px;
+  margin: 0 10px 7px; padding: 11px 13px;
+  color: #111; flex-shrink: 0;
+}
+.si-title { font-size: 15px; font-weight: 900; margin-bottom: 5px; color: #111; }
+.si-sub   { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 2px; }
+.si-name  { font-size: 17px; font-weight: 900; color: #111; }
+.si-time  { font-size: 11px; color: #555; margin-top: 4px; }
+
+.sessions-for {
+  font-size: 12px; font-weight: 700; color: #ccc;
+  padding: 5px 10px 5px; flex-shrink: 0;
+}
+.result-card {
+  background: #d8d8d8; border-radius: 10px;
+  margin: 0 10px 6px; padding: 12px 13px;
+  color: #111; font-size: 15px; font-weight: 900;
+  cursor: pointer; flex-shrink: 0;
+  transition: background 0.12s;
+}
+.result-card:hover { background: #c4c4c4; }
+
+/* Progress */
+.progress-info-band {
+  background: #1c2147; padding: 11px 13px 14px; flex-shrink: 0;
+}
+.progress-info-band h2 {
+  text-align: center; font-size: 19px; font-weight: 900;
+  color: #fff; margin-bottom: 12px;
+  -webkit-text-stroke: 1px #000; paint-order: stroke fill;
+}
+.stats-area { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.stats-row  { display: flex; gap: 11px; }
+.stat-box {
+  background: #d8d8d8; border-radius: 9px; padding: 12px 9px;
+  color: #111; text-align: center; font-size: 12px;
+  font-weight: 700; line-height: 1.4; width: 126px;
+}
+.suggestions-label {
+  font-size: 12px; font-weight: 700; color: #ccc;
+  padding: 7px 10px 5px; flex-shrink: 0;
+}
+
+/* Profile */
+.profile-user-row {
+  display: flex; align-items: center;
+  gap: 12px; padding: 13px 12px 13px;
+  background: #080d22; flex-shrink: 0;
+}
+.profile-avatar {
+  width: 62px; height: 62px; border-radius: 50%;
+  background: #2a5fd8; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 32px; flex-shrink: 0; overflow: hidden;
+}
+.profile-username { font-size: 19px; font-weight: 900; color: #fff; }
+
+.profile-metrics { padding: 14px 10px 0; flex-shrink: 0; }
+
+.metric-row {
+  display: flex; align-items: center;
+  gap: 10px; margin-bottom: 18px;
+}
+.metric-name {
+  font-size: 22px; font-weight: 900; color: #fff;
+  width: 110px; flex-shrink: 0;
+}
+.metric-track {
+  flex: 1; height: 24px;
+  background: #d0d0d0; border-radius: 12px;
+  overflow: hidden; position: relative;
+}
+.metric-fill {
+  height: 100%; border-radius: 12px;
+  position: relative;
+  display: flex; align-items: center;
+}
+.metric-fill.green {
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #3dbb4a 0px, #3dbb4a 18px,
+    #2ea83a 18px, #2ea83a 20px
+  );
+  clip-path: polygon(
+    0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%
+  );
+}
+.metric-fill.yellow {
+  width: 42%;
+  background: repeating-linear-gradient(
+    90deg,
+    #f5c842 0px, #f5c842 18px,
+    #e0b030 18px, #e0b030 20px
+  );
+  clip-path: polygon(
+    0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%
+  );
+}
+.metric-fill.red {
+  width: 16%;
+  background: repeating-linear-gradient(
+    90deg,
+    #e84040 0px, #e84040 18px,
+    #cc2828 18px, #cc2828 20px
+  );
+  clip-path: polygon(
+    0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%
+  );
+}
+</style>
+</head>
+<body>
+<div id="phone">
+
+  <div class="top-bar">
+    <div class="app-title">Healthy Lives &amp; Better Future</div>
+    <nav>
+      <button id="nav-start"    onclick="show('start')">Start</button>
+      <button id="nav-home"     onclick="show('home')">Home</button>
+      <button id="nav-session"  onclick="show('session')">Session</button>
+      <button id="nav-progress" onclick="show('progress')">Progress</button>
+    </nav>
+  </div>
+
+  <!-- Register -->
+  <div class="screen active" id="screen-register">
+    <div class="reg-heading">Join our community</div>
+    <div class="field-group">
+      <label class="field-label">Full Name*</label>
+      <input class="field-input" type="text" placeholder="e.g John Doe">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Email Address*</label>
+      <input class="field-input" type="email" placeholder="e.g John.Doe@gmail.com">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Password*</label>
+      <input class="field-input" type="password" placeholder="Min. 8 characters">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Date of Birth*</label>
+      <input class="field-input" type="text" placeholder="mm/dd/yy">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Gender*</label>
+      <input class="field-input" type="text" placeholder="Select Gender">
+    </div>
+    <button class="create-btn" onclick="show('start')">Create Account</button>
+  </div>
+
+  <!-- Start -->
+  <div class="screen" id="screen-start">
+    <div class="what-heading">What brings you here?</div>
+    <div class="goal-card" onclick="goHome('Reduce stress and anxiety')"><h2>Reduce stress and anxiety</h2></div>
+    <div class="goal-card" onclick="goHome('Sleep better')"><h2>Sleep better</h2></div>
+    <div class="goal-card" onclick="goHome('Meditation')"><h2>Meditation</h2></div>
+    <div class="goal-card" onclick="goHome('General well-being')"><h2>General well-being</h2></div>
+    <button class="yp-btn" onclick="show('profile')">Your Profile</button>
+  </div>
+
+  <!-- Home -->
+  <div class="screen" id="screen-home">
+    <div class="home-hero">
+      <div class="home-hero-title" id="home-goal">Reduce stress and anxiety</div>
+      <button class="begin-btn" onclick="show('session')">Begin session</button>
+    </div>
+    <div class="reminder-bar">Daily session reminder</div>
+    <div class="grey-card" onclick="show('session')" style="cursor:pointer;">
+      <div class="card-label">Recommended</div>
+      <div class="recommended-row">
+        <span>Stress Release Breathing</span>
+        <button class="play-btn" aria-label="Play" onclick="event.stopPropagation();show('session')">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="grey-card">
+      <div class="quick-label">Quick Sessions</div>
+      <div class="quick-grid">
+        <div class="quick-item" onclick="show('session')">5 Minute Breathing</div>
+        <div class="quick-item" onclick="show('session')">Stress Relief</div>
+        <div class="quick-item" onclick="show('session')">Sleep Preperation</div>
+        <div class="quick-item" onclick="show('session')">Focus Boost</div>
+      </div>
+    </div>
+    <button class="yp-btn" onclick="show('profile')">Your Profile</button>
+  </div>
+
+  <!-- Session -->
+  <div class="screen" id="screen-session">
+    <div class="session-hero">
+      <h2>Session Library</h2>
+      <button class="begin-btn" onclick="show('home')">End session</button>
+    </div>
+    <div class="today-card">
+      <div class="tc-label">Today's Meditation</div>
+      <div class="tc-title">Perceiving Our Mind</div>
+      <div class="tc-dur">3-20 min</div>
+    </div>
+    <div class="need-label-text">What do you need?</div>
+    <div class="need-grid">
+      <button class="need-btn" onclick="filterSessions(this,'Calm Down')">Calm Down</button>
+      <button class="need-btn" onclick="filterSessions(this,'Focus')">Focus</button>
+      <button class="need-btn" onclick="filterSessions(this,'Meditate')">Meditate</button>
+      <button class="need-btn" onclick="filterSessions(this,'Energize')">Energize</button>
+      <button class="need-btn" onclick="filterSessions(this,'Self Love')">Self Love</button>
+      <button class="need-btn" onclick="filterSessions(this,'Breathe')">Breathe</button>
+    </div>
+    <div class="session-info-card">
+      <div class="si-title">Session Info</div>
+      <div class="si-sub">Now Playing</div>
+      <div class="si-name">Perceiving Our Mind</div>
+      <div class="si-time">03:55</div>
+    </div>
+    <div class="sessions-for" id="filter-label">Sessions for &#8220;Calm Down&#8221;</div>
+    <div class="result-card">Stress Release Breathing</div>
+    <button class="yp-btn" onclick="show('profile')">Your Profile</button>
+  </div>
+
+  <!-- Progress -->
+  <div class="screen" id="screen-progress">
+    <div class="today-card" style="margin:8px 10px 0;">
+      <div class="tc-label">Today's Meditation</div>
+      <div class="tc-title">Perceiving Our Mind</div>
+      <div class="tc-dur">05:30</div>
+    </div>
+    <div class="progress-info-band" style="margin-top:8px;">
+      <h2>Progress Info</h2>
+      <div class="stats-area">
+        <div class="stats-row">
+          <div class="stat-box">12 Sessions<br>This Week</div>
+          <div class="stat-box">68m Total<br>This Week</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">7 Day Streak</div>
+          <div class="stat-box">84% Goal<br>Completion</div>
+        </div>
+      </div>
+    </div>
+    <div class="session-info-card" style="margin:8px 10px 0;">
+      <div class="si-title">Latest Session Info</div>
+      <div class="si-sub">Today at 8:32</div>
+      <div class="si-name">Perceiving Our Mind</div>
+      <div class="si-time">03:55</div>
+    </div>
+    <div class="suggestions-label">Session Suggestions</div>
+    <div class="result-card">Stress Release Breathing</div>
+    <div class="result-card">Meditation</div>
+    <div class="result-card">Sleeping</div>
+    <button class="yp-btn" onclick="show('profile')">Your Profile</button>
+  </div>
+
+  <!-- Profile -->
+  <div class="screen" id="screen-profile">
+    <div class="profile-user-row">
+      <div class="profile-avatar">🐕</div>
+      <div class="profile-username">User 2902626041</div>
+    </div>
+    <div class="progress-info-band">
+      <h2>Progress Info</h2>
+      <div class="stats-area">
+        <div class="stats-row">
+          <div class="stat-box">12 Sessions<br>This Week</div>
+          <div class="stat-box">68m Total<br>This Week</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">7 Day Streak</div>
+          <div class="stat-box">84% Goal<br>Completion</div>
+        </div>
+      </div>
+    </div>
+    <div class="session-info-card" style="margin:8px 10px 0;">
+      <div class="si-title">Latest Session Info</div>
+      <div class="si-sub">Today at 8:32</div>
+      <div class="si-name">Perceiving Our Mind</div>
+      <div class="si-time">03:55</div>
+    </div>
+    <div class="profile-metrics">
+      <div class="metric-row">
+        <div class="metric-name">Meditation</div>
+        <div class="metric-track"><div class="metric-fill green"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Stress</div>
+        <div class="metric-track"><div class="metric-fill yellow"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Sleep</div>
+        <div class="metric-track"><div class="metric-fill red"></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const sessionMap = {
+    'Calm Down': ['Stress Release Breathing'],
+    'Focus':     ['Focus Flow', 'Clarity Breath'],
+    'Meditate':  ['Perceiving Our Mind', 'Morning Mindfulness'],
+    'Energize':  ['Morning Energize', 'Power Breath'],
+    'Self Love': ['Self Compassion', 'Loving Kindness'],
+    'Breathe':   ['Box Breathing', '4-7-8 Technique']
+  };
+
+  function show(name) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('screen-' + name).classList.add('active');
+    const btn = document.getElementById('nav-' + name);
+    if (btn) btn.classList.add('active');
+  }
+
+  function goHome(goal) {
+    document.getElementById('home-goal').textContent = goal;
+    show('home');
+  }
+
+  function filterSessions(btn, cat) {
+    document.querySelectorAll('.need-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('filter-label').textContent = 'Sessions for \u201C' + cat + '\u201D';
+    document.querySelectorAll('#screen-session .result-card').forEach(c => c.remove());
+    const yp = document.querySelector('#screen-session .yp-btn');
+    (sessionMap[cat] || []).forEach(t => {
+      const d = document.createElement('div');
+      d.className = 'result-card';
+      d.textContent = t;
+      yp.parentNode.insertBefore(d, yp);
+    });
+  }
+
+  function scalePhone() {
+    const phone = document.getElementById('phone');
+    const scaleX = window.innerWidth / 430;
+    const scaleY = window.innerHeight / 932;
+    const scale  = Math.min(scaleX, scaleY, 1);
+    phone.style.transform = `scale(${scale})`;
+    const vGap = (window.innerHeight - 932 * scale) / 2;
+    phone.style.marginTop = vGap > 0 ? vGap + 'px' : '0';
+  }
+
+  scalePhone();
+  window.addEventListener('resize', scalePhone);
+  show('register');
+</script>
+</body>
+</html>
